@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="760" viewBox="0 0 1380 760" role="img" aria-label="Arquitetura orientada a eventos com API Gateway EventBridge e Lambda">
+  <defs>
+    <style>
+      .title{font:700 28px Arial,sans-serif;fill:#1f2937}
+      .sub{font:14px Arial,sans-serif;fill:#4b5563}
+      .label{font:700 14px Arial,sans-serif;fill:#1f2937}
+      .small{font:12px Arial,sans-serif;fill:#374151}
+      .tiny{font:11px Arial,sans-serif;fill:#4b5563}
+      .box{fill:#ffffff;stroke:#9ca3af;stroke-width:1.5;rx:10;ry:10}
+      .cloud{fill:#f8fafc;stroke:#64748b;stroke-width:2;rx:16;ry:16}
+      .api{fill:#eef2ff;stroke:#6366f1;stroke-width:2;rx:10;ry:10}
+      .bus{fill:#fef3c7;stroke:#d97706;stroke-width:2;rx:10;ry:10}
+      .rule{fill:#fff7ed;stroke:#f59e0b;stroke-width:1.8;rx:8;ry:8}
+      .lambda{fill:#ecfdf5;stroke:#10b981;stroke-width:2;rx:10;ry:10}
+      .client{fill:#e0f2fe;stroke:#0284c7;stroke-width:2;rx:10;ry:10}
+      .log{fill:#fef2f2;stroke:#ef4444;stroke-width:2;rx:10;ry:10}
+      .a{stroke:#4b5563;stroke-width:2.2;fill:none;marker-end:url(#m)}
+      .ao{stroke:#d97706;stroke-width:2.2;fill:none;marker-end:url(#mo))}
+      .ag{stroke:#059669;stroke-width:2.2;fill:none;marker-end:url(#mg))}
+      .ar{stroke:#dc2626;stroke-width:1.8;stroke-dasharray:6 4;fill:none;marker-end:url(#mr))}
+      .note{fill:#fff;stroke:#d1d5db;stroke-width:1;rx:8;ry:8}
+    </style>
+    <marker id="m" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#4b5563"/></marker>
+    <marker id="mo" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="mg" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="mr" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#dc2626"/></marker>
+  </defs>
+  <rect width="1380" height="760" fill="#f8fafc"/>
+  <text x="690" y="42" text-anchor="middle" class="title">Arquitetura orientada a eventos — API Gateway + EventBridge + Lambda</text>
+  <text x="690" y="68" text-anchor="middle" class="sub">Produtor desacoplado publica eventos; regras do barramento roteiam para funções Lambda</text>
+
+  <rect x="60" y="130" width="180" height="120" class="client"/>
+  <text x="150" y="175" text-anchor="middle" class="label">Cliente / App</text>
+  <text x="150" y="198" text-anchor="middle" class="small">HTTP POST</text>
+  <text x="150" y="220" text-anchor="middle" class="tiny">payload do evento</text>
+
+  <rect x="320" y="110" width="980" height="440" class="cloud"/>
+  <text x="345" y="140" class="label">AWS Cloud</text>
+
+  <rect x="360" y="180" width="200" height="120" class="api"/>
+  <text x="460" y="218" text-anchor="middle" class="label">Amazon API Gateway</text>
+  <text x="460" y="240" text-anchor="middle" class="small">HTTP API</text>
+  <text x="460" y="262" text-anchor="middle" class="tiny">Integração: PutEvents</text>
+
+  <rect x="640" y="160" width="260" height="360" class="bus"/>
+  <text x="770" y="192" text-anchor="middle" class="label">Amazon EventBridge</text>
+  <text x="770" y="214" text-anchor="middle" class="small">Event bus (custom)</text>
+
+  <rect x="665" y="240" width="210" height="70" class="rule"/>
+  <text x="770" y="268" text-anchor="middle" class="label">Regra A</text>
+  <text x="770" y="290" text-anchor="middle" class="tiny">pattern: tipo = "criar"</text>
+
+  <rect x="665" y="330" width="210" height="70" class="rule"/>
+  <text x="770" y="358" text-anchor="middle" class="label">Regra B</text>
+  <text x="770" y="380" text-anchor="middle" class="tiny">pattern: tipo = "processar"</text>
+
+  <rect x="665" y="420" width="210" height="70" class="rule"/>
+  <text x="770" y="448" text-anchor="middle" class="label">Regra C</text>
+  <text x="770" y="470" text-anchor="middle" class="tiny">pattern: tipo = "notificar"</text>
+
+  <rect x="1000" y="210" width="250" height="80" class="lambda"/>
+  <text x="1125" y="242" text-anchor="middle" class="label">AWS Lambda</text>
+  <text x="1125" y="264" text-anchor="middle" class="small">função: handler A</text>
+
+  <rect x="1000" y="320" width="250" height="80" class="lambda"/>
+  <text x="1125" y="352" text-anchor="middle" class="label">AWS Lambda</text>
+  <text x="1125" y="374" text-anchor="middle" class="small">função: handler B</text>
+
+  <rect x="1000" y="430" width="250" height="80" class="lambda"/>
+  <text x="1125" y="462" text-anchor="middle" class="label">AWS Lambda</text>
+  <text x="1125" y="484" text-anchor="middle" class="small">função: handler C</text>
+
+  <rect x="360" y="420" width="200" height="90" class="log"/>
+  <text x="460" y="454" text-anchor="middle" class="label">CloudWatch Logs</text>
+  <text x="460" y="476" text-anchor="middle" class="tiny">invocações e erros</text>
+  <text x="460" y="494" text-anchor="middle" class="tiny">observabilidade</text>
+
+  <!-- arrows -->
+  <path d="M240 190 L360 235" class="a"/><text x="286" y="196" class="tiny">1. request</text>
+  <path d="M560 240 L640 260" class="ao"/><text x="590" y="232" text-anchor="middle" class="tiny" fill="#b45309">2. PutEvents</text>
+  <path d="M875 275 L1000 250" class="ag"/><text x="938" y="248" text-anchor="middle" class="tiny" fill="#059669">3. match → target</text>
+  <path d="M875 365 L1000 360" class="ag"/>
+  <path d="M875 455 L1000 470" class="ag"/>
+  <path d="M1125 400 L1125 430" class="ag"/><text x="1180" y="416" class="tiny" fill="#059669">pode publicar novo evento</text>
+  <path d="M1000 470 L900 500" class="ar"/>
+  <path d="M460 300 L460 420" class="ar"/><text x="500" y="360" class="tiny" fill="#dc2626">métricas/logs</text>
+  <path d="M1000 240 L560 430" class="ar"/>
+
+  <rect x="60" y="600" width="1240" height="120" class="note"/>
+  <text x="90" y="630" class="label">Pontos-chave do laboratório</text>
+  <text x="90" y="654" class="small">• API Gateway publica eventos no EventBridge sem chamar Lambdas diretamente. • Cada regra filtra por padrão (event pattern) e roteia para o alvo correto.</text>
+  <text x="90" y="676" class="small">• Consumidores são independentes (desacoplamento): adicionar nova regra/Lambda não exige mudar o produtor. • Funções podem emitir novos eventos para encadear etapas.</text>
+  <text x="90" y="698" class="tiny">Segurança: role do API Gateway com permissão mínima de events:PutEvents; invocação da Lambda restrita ao EventBridge; observabilidade via CloudWatch.</text>
+</svg>
